@@ -7,9 +7,9 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-timeline}
-      POSTGRES_USER: ${POSTGRES_USER:-timeline}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-timeline}
+      POSTGRES_DB: ${TIMELINE_DB}
+      POSTGRES_USER: ${USER_TIMELINE_DB}
+      POSTGRES_PASSWORD: ${PASSWORD_TIMELINE_DB}
     ports:
       - "5432:5432"
     volumes:

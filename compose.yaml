@@ -3,6 +3,14 @@ services:
     build: .
     ports:
       - "8080:8080"
+    environment:
+      HOST_TIMELINE_DB: postgres
+      TIMELINE_DB: ${TIMELINE_DB}
+      USER_TIMELINE_DB: ${USER_TIMELINE_DB}
+      PASSWORD_TIMELINE_DB: ${PASSWORD_TIMELINE_DB}
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   postgres:
     image: postgres:17-alpine

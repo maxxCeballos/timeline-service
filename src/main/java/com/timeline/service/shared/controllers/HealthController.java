@@ -1,4 +1,4 @@
-package com.timeline.service.infrastructure.controllers;
+package com.timeline.service.shared.controllers;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

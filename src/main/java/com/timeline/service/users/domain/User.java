@@ -31,4 +31,6 @@ public class User {
         this.email = email;
         this.password = password;
     }
+
+    protected User() {} // Default constructor for JPA
 }

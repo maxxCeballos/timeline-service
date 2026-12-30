@@ -7,14 +7,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserRepositoryData implements UserData {
 
-    private final UserRepository userRepository;
+  private final UserRepository userRepository;
 
-    public UserRepositoryData(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+  public UserRepositoryData(UserRepository userRepository) {
+    this.userRepository = userRepository;
+  }
 
-    @Override
-    public User persistUser(User user) {
-        return userRepository.save(user);
-    }
+  @Override
+  public User persistUser(User user) {
+    return userRepository.save(user);
+  }
 }

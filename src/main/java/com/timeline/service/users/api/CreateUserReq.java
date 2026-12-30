@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public class CreateUserReq {
-    private String username;
-    private String email;
-    private String password;
+  private String username;
+  private String email;
+  private String password;
 }

@@ -13,17 +13,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/users")
 public class UserController {
 
-    private final UserUC userUC;
+  private final UserUC userUC;
 
-    public UserController(UserUC userUC) {
-        this.userUC = userUC;
-    }
+  public UserController(UserUC userUC) {
+    this.userUC = userUC;
+  }
 
-    @PostMapping
-    public ResponseEntity<CreateUserRes> createUser(@RequestBody() CreateUserReq request) {
-        User userCreated = userUC.createUser(request.getUsername(), request.getEmail(), request.getPassword());
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(new CreateUserRes(userCreated.getId(), userCreated.getUsername(), userCreated.getEmail()));
-    }
+  @PostMapping
+  public ResponseEntity<CreateUserRes> createUser(@RequestBody() CreateUserReq request) {
+    User userCreated =
+        userUC.createUser(request.getUsername(), request.getEmail(), request.getPassword());
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(
+            new CreateUserRes(
+                userCreated.getId(), userCreated.getUsername(), userCreated.getEmail()));
+  }
 }
